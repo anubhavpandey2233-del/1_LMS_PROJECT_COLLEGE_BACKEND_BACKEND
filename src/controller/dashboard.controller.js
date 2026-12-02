@@ -137,12 +137,12 @@ exports.getDashboardStats = async (req, res) => {
 
         instructor: course.intrucotor_id
           ? {
-              _id: course.intrucotor_id._id,
-              name: course.intrucotor_id.name || "Unknown",
-              email: course.intrucotor_id.email || "",
-              role: course.intrucotor_id.role || "",
-              pfp: course.intrucotor_id.pfp || []
-            }
+            _id: course.intrucotor_id._id,
+            name: course.intrucotor_id.name || "Unknown",
+            email: course.intrucotor_id.email || "",
+            role: course.intrucotor_id.role || "",
+            pfp: course.intrucotor_id.pfp || []
+          }
           : null,
 
         totalSelling: enrollmentMap.get(courseId) || 0,
@@ -154,6 +154,19 @@ exports.getDashboardStats = async (req, res) => {
         is_active: course.is_active
       };
     });
+
+    const popularCourses = formattedCourses
+      .filter(course => course.totalSelling > 0)
+      .sort((a, b) => b.totalSelling - a.totalSelling)
+      .slice(0, 5)
+      .map(course => ({
+        _id: course._id,
+        name: course.name,
+        category: course.category,
+        students: course.totalSelling,
+        rank: course.totalSelling > 0 ? "Popular" : "Active",
+        rankColor: course.totalSelling > 0 ? "primary" : "success"
+      }));
 
     // Recent successful enrollments
     const recentEnrollments = await Enrollment.find({
@@ -199,8 +212,9 @@ exports.getDashboardStats = async (req, res) => {
         totalEnrollments,
         totalRevenue,
 
-        // All actual courses
         courses: formattedCourses,
+
+        popularCourses,
 
         recentEnrollments: formattedEnrollments
       }
