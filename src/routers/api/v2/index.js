@@ -24,6 +24,9 @@ const tag = require("./tag.router")
 const like = require("./like.router")
 const comment = require("./blogComment.router")
 
+const contact = require("./contact.router");
+
+
 const dashboard = require("./dashboard.router");
 routers1.use("/dashboard", dashboard);
 
@@ -49,5 +52,8 @@ routers1.use("/coupan", coupan);
 routers1.use("/tag", tag);
 routers1.use("/like", like);
 routers1.use("/comment", comment);
+
+routers1.use("/contact", contact);
+
 
 module.exports = routers1

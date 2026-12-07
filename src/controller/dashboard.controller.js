@@ -155,18 +155,24 @@ exports.getDashboardStats = async (req, res) => {
       };
     });
 
-    const popularCourses = formattedCourses
-      .filter(course => course.totalSelling > 0)
-      .sort((a, b) => b.totalSelling - a.totalSelling)
-      .slice(0, 5)
-      .map(course => ({
-        _id: course._id,
-        name: course.name,
-        category: course.category,
-        students: course.totalSelling,
-        rank: course.totalSelling > 0 ? "Popular" : "Active",
-        rankColor: course.totalSelling > 0 ? "primary" : "success"
-      }));
+   
+const popularCourses = formattedCourses
+  .filter(course => course.totalSelling > 0)
+  .sort((a, b) => b.totalSelling - a.totalSelling)
+  .slice(0, 5)
+  .map(course => ({
+    _id: course._id,
+    name: course.name,
+    category: course.category,
+    course_img: course.course_img,
+    duration: course.duration,
+    fees: course.fees,
+    totalSelling: course.totalSelling,
+    totalAmount: course.totalAmount,
+    rank: "Popular",
+    rankColor: "primary"
+  }));
+
 
     // Recent successful enrollments
     const recentEnrollments = await Enrollment.find({

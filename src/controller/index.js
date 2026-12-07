@@ -18,3 +18,5 @@ module.exports.blogController = require("./blog.controller")
 module.exports.tagConroller = require("./tag.controller")
 module.exports.likeController = require("./like.controller")
 module.exports.blogCommentController = require("./blogComment.controller")
+
+module.exports.contactController = require("./contact.controller");
